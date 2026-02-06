@@ -21,7 +21,11 @@ uv sync
 Or using standard `pip`:
 
 ```zsh
-pip install markdown weasyprint
+# Install from the included requirements file
+pip install -r requirements.txt
+
+# Or install the packages directly:
+# pip install markdown weasyprint
 ```
 
 ## Usage
