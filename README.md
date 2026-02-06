@@ -1,20 +1,53 @@
 # Python Markdown to PDF
 
-Convert Markdown files to PDF using Python.
+A clean and simple tool to convert Markdown files to professional-looking PDF documents using Python, [Markdown](https://python-markdown.github.io/), and [WeasyPrint](https://weasyprint.org/).
 
-Quick start:
+## Features
 
-- Install dependencies (if any)
-  - pip: `pip install -r requirements.txt`
-  - uv:
-    - Install from a requirements file: `uv add -r requirements.txt`
-    - Install from a pyproject.toml file: `uv add -r pyproject.toml --extra foo`
-- Convert a file:
+- Converts standard Markdown to PDF.
+- Supports Markdown extensions (tables, code highlighting, etc.).
+- Customizable styling via CSS.
+- Lightweight and easy to use.
 
-    ```zsh
-    python convert.py INPUT.md OUTPUT.pdf
-    ```
+## Installation
 
-    (see project files for exact usage)
+This project uses `uv` for dependency management.
 
-License: see `LICENSE` (if present).
+```zsh
+# Synchronize dependencies
+uv sync
+```
+
+Or using standard `pip`:
+
+```zsh
+pip install markdown weasyprint
+```
+
+## Usage
+
+Run the `main.py` script with the input and output filenames:
+
+```zsh
+# Using uv
+uv run main.py input.md output.pdf
+
+# Using standard python
+python main.py input.md output.pdf
+```
+
+### Custom Styling
+
+By default, the tool looks for a `style.css` file in the root directory. You can also specify a custom CSS file:
+
+```zsh
+python main.py input.md output.pdf --css custom.css
+```
+
+## Development
+
+A `test.md` file is included to verify your setup.
+
+```zsh
+python main.py test.md test.pdf
+```
