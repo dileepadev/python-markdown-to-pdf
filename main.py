@@ -3,10 +3,12 @@ import sys
 from pathlib import Path
 
 import markdown
-from weasyprint import HTML, CSS
+from weasyprint import CSS, HTML
 
 
-def convert_markdown_to_pdf(input_path: str, output_path: str, css_path: str = None):
+def convert_markdown_to_pdf(
+    input_path: str, output_path: str, css_path: str | None = None
+):
     """Converts a markdown file to a PDF file."""
     try:
         # Read markdown content
