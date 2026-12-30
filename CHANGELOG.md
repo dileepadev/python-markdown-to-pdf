@@ -11,7 +11,26 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
-- Changes for the next release are available in development branches.
+### Added
+
+- Convert a Markdown file to PDF from the command line, with tables, footnotes and definition lists.
+- Styling with `--css`, a `style.css` in the current folder, or the bundled `style.css`.
+- Syntax colours in code blocks that name their language.
+- Task lists with checkboxes, and strikethrough.
+- The PDF title, from the first top-level heading or the file name.
+- `--version`.
+- Tests, linting and CI on Python 3.12 and 3.14.
+
+### Changed
+
+- The bundled style has a 2 cm page margin, instead of adding 2 cm to WeasyPrint's own.
+
+### Fixed
+
+- Images with a relative path were left out of the PDF. They now load from the Markdown file's folder, and an image that cannot be loaded gives a warning.
+- A `--css` file that does not exist was ignored. It is now an error.
+- The bundled `style.css` was only found when the tool ran from its own folder.
+- Long lines of code were cut off at the edge of the page. They now wrap.
 
 <!-- e.g., -->
 <!-- Unreleased -->
