@@ -1,9 +1,12 @@
 """Tests that run the converter and read the PDFs it makes."""
 
+import re
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
+from PIL import Image
 from pypdf import PdfReader
 
 import main
@@ -58,3 +61,87 @@ def test_missing_input_is_an_error(tmp_path, monkeypatch, capsys):
     assert error.value.code == 1
     assert "missing.md" in capsys.readouterr().err
     assert not output.exists()
+
+
+def test_relative_image_is_embedded(convert, tmp_path):
+    Image.new("RGB", (4, 4), "red").save(tmp_path / "pic.png")
+
+    assert len(convert("![red](pic.png)").pages[0].images) == 1
+
+
+def test_image_that_cannot_be_loaded_is_reported(convert, caplog):
+    convert("![gone](gone.png)")
+
+    assert "gone.png" in caplog.text
+
+
+def test_missing_css_is_an_error(convert, tmp_path, capsys):
+    with pytest.raises(SystemExit) as error:
+        convert("# Text", "--css", "nope.css")
+
+    assert error.value.code == 1
+    assert "nope.css" in capsys.readouterr().err
+    assert not (tmp_path / "doc.pdf").exists()
+
+
+def test_bundled_css_is_used_from_another_folder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    assert main.find_css(None) == ROOT / "style.css"
+
+
+def test_css_in_the_current_folder_comes_first(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "style.css").write_text("", encoding="utf-8")
+
+    assert main.find_css(None) == Path("style.css")
+
+
+def test_version_option(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["main.py", "--version"])
+
+    with pytest.raises(SystemExit) as stopped:
+        main.main()
+
+    assert stopped.value.code == 0
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert capsys.readouterr().out.strip() == project["project"]["version"]
+
+
+def test_code_is_coloured(convert):
+    def colours(pdf: PdfReader) -> set[bytes]:
+        content = pdf.pages[0].get_contents().get_data()
+        return set(re.findall(rb"[\d.]+ [\d.]+ [\d.]+ (?:rg|scn)", content))
+
+    plain = colours(convert("```text\ndef f(): return 'x'\n```"))
+    python = colours(convert("```python\ndef f(): return 'x'\n```"))
+
+    assert len(python) > len(plain)
+
+
+def test_task_lists_and_strikethrough_are_not_raw_text(convert):
+    text = text_of(convert("- [x] done\n- [ ] open\n\n~~old~~ and H~2~O"))
+
+    assert "done" in text and "open" in text and "old" in text
+    assert "[x]" not in text and "[ ]" not in text and "~~" not in text
+    assert "H~2~O" in text
+
+
+def test_long_code_lines_wrap_inside_the_page(convert):
+    words = [f"word{number}" for number in range(60)]
+    page = convert("```text\n" + " ".join(words) + "\n```").pages[0]
+    lines = [line for line in page.extract_text().splitlines() if "word" in line]
+
+    assert len(lines) > 1
+    assert max(map(len, lines)) < 100
+
+
+@pytest.mark.parametrize(
+    ("text", "title"),
+    [
+        ("# Q&A for *all*\n\nText", "Q&A for all"),
+        ("No heading here", "doc"),
+    ],
+)
+def test_title(convert, text, title):
+    assert convert(text).metadata.title == title

@@ -1,7 +1,12 @@
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
 body {
     font-family: 'Helvetica', 'Arial', sans-serif;
     line-height: 1.6;
-    margin: 2cm;
+    margin: 0;
     color: #333;
 }
 
@@ -22,7 +27,28 @@ pre {
     padding: 1em;
     border-radius: 8px;
     border: 1px solid #ddd;
-    overflow-x: auto;
+    /* A page cannot scroll, so long lines wrap. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+.task-list-item {
+    list-style: none;
+}
+
+.task-list-item input {
+    display: inline-block;
+    margin: 0 0.5em 0 -1.4em;
+    vertical-align: middle;
 }
 
 blockquote {
