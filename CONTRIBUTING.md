@@ -48,7 +48,7 @@ Thank you for your interest in contributing to [python-markdown-to-pdf](https://
 - Follow the project's code style.
 - Update documentation if necessary.
 - Add tests if applicable.
-- Ensure all tests pass before submitting your changes.
+- Ensure all checks pass before submitting your changes: `uv run pytest`, `uv run ruff check .` and `uv run ruff format --check .`.
 - Keep your pull request focused and avoid unrelated changes.
 - Refer to the following templates and guidelines before submitting your changes:
   - [python-markdown-to-pdf/](./) - Root directory of the repository
@@ -62,7 +62,6 @@ Thank you for your interest in contributing to [python-markdown-to-pdf](https://
       - [PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md) - Template for pull request submissions
     - [BRANCH_NAMING_GUIDELINES.md](./BRANCH_NAMING_GUIDELINES.md) - Branch naming rules
     - [CHANGELOG.md](./CHANGELOG.md) - Record of project changes
-    - [CITATION.cff](./CITATION.cff) - Standardized citation information for the repository
     - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) - Contributor behavior guidelines
     - [COMMIT_MESSAGE_GUIDELINES.md](./COMMIT_MESSAGE_GUIDELINES.md) - Rules for writing commit messages
     - [CONTRIBUTING.md](./CONTRIBUTING.md) - How to contribute to the project
