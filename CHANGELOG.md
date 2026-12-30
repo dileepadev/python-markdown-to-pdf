@@ -11,6 +11,10 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
+The first release: a command-line tool that turns a Markdown file into a styled PDF.
+
 ### Added
 
 - Convert a Markdown file to PDF from the command line, with tables, footnotes and definition lists.
@@ -32,11 +36,5 @@ Changes are organized into the following categories:
 - The bundled `style.css` was only found when the tool ran from its own folder.
 - Long lines of code were cut off at the edge of the page. They now wrap.
 
-<!-- e.g., -->
-<!-- Unreleased -->
-<!-- v2.0.0 -->
-<!-- v1.1.0 -->
-<!-- v1.0.0 -->
-<!-- v0.0.1 -->
-
-[Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/branches
+[Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.0
