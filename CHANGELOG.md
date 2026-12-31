@@ -11,11 +11,13 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-31
+- Changes for the next release are available in development branches.
+
+## [v0.1.0] - 2026-12-31
 
 The first release: a command-line tool that turns a Markdown file into a styled PDF.
 
-### Added
+### Added - v0.1.0
 
 - Convert a Markdown file to PDF from the command line, with tables, footnotes and definition lists.
 - Styling with `--css`, a `style.css` in the current folder, or the bundled `style.css`.
@@ -25,16 +27,22 @@ The first release: a command-line tool that turns a Markdown file into a styled 
 - `--version`.
 - Tests, linting and CI on Python 3.12 and 3.14.
 
-### Changed
+### Changed - v0.1.0
 
 - The bundled style has a 2 cm page margin, instead of adding 2 cm to WeasyPrint's own.
 
-### Fixed
+### Fixed - v0.1.0
 
 - Images with a relative path were left out of the PDF. They now load from the Markdown file's folder, and an image that cannot be loaded gives a warning.
 - A `--css` file that does not exist was ignored. It is now an error.
 - The bundled `style.css` was only found when the tool ran from its own folder.
 - Long lines of code were cut off at the edge of the page. They now wrap.
 
-[Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.0
+<!-- e.g., -->
+<!-- Unreleased -->
+<!-- v2.0.0 -->
+<!-- v0.1.0 -->
+<!-- v0.0.1 -->
+
+[Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/branches
+[v0.1.0]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.0
