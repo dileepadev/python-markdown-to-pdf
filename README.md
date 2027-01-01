@@ -70,6 +70,7 @@ Your file replaces the bundled one, so a copy of it is a good starting point. Pa
 
 - Mermaid diagrams and maths are not rendered. They print as text.
 - JavaScript in the Markdown does not run.
+- EPS images are left out, with a warning. WeasyPrint stopped drawing them for security reasons.
 - Only convert Markdown you trust. It can contain HTML, and images in it can load files from your computer or addresses on the network.
 
 ## Development

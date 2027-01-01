@@ -9,7 +9,7 @@ import markdown
 from pygments.formatters import HtmlFormatter
 from weasyprint import CSS, HTML
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 BUNDLED_CSS = Path(__file__).resolve().parent / "style.css"
 

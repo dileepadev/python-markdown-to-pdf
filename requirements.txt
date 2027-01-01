@@ -1,4 +1,4 @@
 markdown>=3.5.0
 pygments>=2.11.0
 pymdown-extensions>=10.0
-weasyprint>=60.0
+weasyprint>=70.0
