@@ -13,6 +13,20 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v0.1.1] - 2027-01-01
+
+Updates the packages this tool uses, to fix published security advisories.
+
+### Changed - v0.1.1
+
+- WeasyPrint 70.0 or later is required.
+- EPS images are left out of the PDF, with a warning. WeasyPrint stopped drawing them because a crafted one could run code.
+
+### Fixed - v0.1.1
+
+- Security updates in the lock file: Pillow 13.0.0, WeasyPrint 70.0, Brotli 1.2.1 and brotlicffi 1.2.1.0. Apart from EPS images, the PDFs look the same as before.
+- The checklist links in the pull request template open from a pull request.
+
 ## [v0.1.0] - 2026-12-31
 
 The first release: a command-line tool that turns a Markdown file into a styled PDF.
@@ -41,8 +55,10 @@ The first release: a command-line tool that turns a Markdown file into a styled 
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v0.1.1 -->
 <!-- v0.1.0 -->
 <!-- v0.0.1 -->
 
 [Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/branches
+[v0.1.1]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.1
 [v0.1.0]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.0
