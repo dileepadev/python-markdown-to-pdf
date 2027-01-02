@@ -69,6 +69,18 @@ def test_relative_image_is_embedded(convert, tmp_path):
     assert len(convert("![red](pic.png)").pages[0].images) == 1
 
 
+def test_palette_image_keeps_its_transparency(convert, tmp_path):
+    image = Image.new("RGBA", (40, 40), (0, 0, 0, 0))
+    image.paste((200, 40, 40, 128), (10, 10, 30, 30))
+    image.quantize(4).save(tmp_path / "logo.png")
+    assert Image.open(tmp_path / "logo.png").mode == "P"
+
+    drawn = convert("![logo](logo.png)").pages[0].images[0].image
+    assert drawn.mode == "RGBA"
+    assert drawn.getpixel((0, 0))[3] == 0
+    assert drawn.getpixel((20, 20)) == (200, 40, 40, 128)
+
+
 def test_image_that_cannot_be_loaded_is_reported(convert, caplog):
     convert("![gone](gone.png)")
 
