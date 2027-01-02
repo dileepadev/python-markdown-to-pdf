@@ -13,6 +13,18 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v0.1.2] - 2027-01-02
+
+Updates Pillow for security, and keeps emoji and transparent images right with the new version.
+
+### Changed - v0.1.2
+
+- Pillow 13.1.0 or later is required. Older versions have known security problems.
+
+### Fixed - v0.1.2
+
+- Emoji and PNG images with a transparent color palette had a dark box behind them when Pillow 13.1.0 was installed, as in new installs with `pip`.
+
 ## [v0.1.1] - 2027-01-01
 
 Updates the packages this tool uses, to fix published security advisories.
@@ -55,10 +67,12 @@ The first release: a command-line tool that turns a Markdown file into a styled 
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v0.1.2 -->
 <!-- v0.1.1 -->
 <!-- v0.1.0 -->
 <!-- v0.0.1 -->
 
 [Unreleased]: https://github.com/dileepadev/python-markdown-to-pdf/branches
+[v0.1.2]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.2
 [v0.1.1]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.1
 [v0.1.0]: https://github.com/dileepadev/python-markdown-to-pdf/releases/tag/v0.1.0

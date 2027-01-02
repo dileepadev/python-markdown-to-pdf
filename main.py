@@ -8,8 +8,9 @@ from pathlib import Path
 import markdown
 from pygments.formatters import HtmlFormatter
 from weasyprint import CSS, HTML
+from weasyprint.images import RasterImage
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 BUNDLED_CSS = Path(__file__).resolve().parent / "style.css"
 
@@ -20,6 +21,23 @@ EXTENSION_CONFIGS = {
     # "~text~" stays as it is; only "~~text~~" is special.
     "pymdownx.tilde": {"subscript": False},
 }
+
+
+_init_raster_image = RasterImage.__init__
+
+
+def _init_with_transparency(self, pillow_image, *args, **kwargs):
+    """Keep the transparency of palette images, such as emoji and small PNGs.
+
+    Since Pillow 13.1 it is stored where WeasyPrint 70.0 does not look for it, and
+    the transparent parts get a dark color. Remove this once WeasyPrint handles it.
+    """
+    if pillow_image.mode == "P" and pillow_image.has_transparency_data:
+        pillow_image = pillow_image.convert("RGBA")
+    _init_raster_image(self, pillow_image, *args, **kwargs)
+
+
+RasterImage.__init__ = _init_with_transparency
 
 
 def find_css(css_path: str | None) -> Path | None:
